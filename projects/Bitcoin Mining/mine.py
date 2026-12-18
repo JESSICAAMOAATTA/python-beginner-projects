@@ -13,7 +13,8 @@ def SHA256(text):
 
 
 ## mining the block
-
+if not isinstance(prefix_zeros, int) or prefix_zeros < 0:
+    raise ValueError("Difficulty must be a non-negative integer")
 
 def mine(block_number, transactions, previous_hash, prefix_zeros):
     prefix_str = "0" * prefix_zeros
@@ -24,8 +25,7 @@ def mine(block_number, transactions, previous_hash, prefix_zeros):
             print(f"Yay! Successfully mined bitcoins with nonce value:{nonce}")
             return new_hash
 
-    raise BaseException(f"Couldn't find correct has after trying {MAX_NONCE} times")
-
+    raise RuntimeError(f"Couldn't find correct hash after trying {MAX_NONCE} times")
 
 if __name__ == "__main__":
     transactions = """
